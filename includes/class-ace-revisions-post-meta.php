@@ -181,6 +181,7 @@ final class Ace_Revisions_Post_Meta {
             }
             $fields[] = [
                 'id'   => 'ace_meta_' . sanitize_key( $key ),
+                /* translators: %s: meta key. */
                 'name' => sprintf( __( 'Meta: %s', 'ace-revisions' ), $key ),
                 'diff' => $diff,
             ];

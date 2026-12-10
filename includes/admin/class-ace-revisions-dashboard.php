@@ -216,6 +216,7 @@ final class Ace_Revisions_Dashboard {
             <div class="ace-stat"><span class="ace-stat__label"><?php esc_html_e( 'Revisions in database', 'ace-revisions' ); ?></span><span class="ace-stat__value"><?php echo esc_html( number_format_i18n( $total ) ); ?></span></div>
             <div class="ace-stat"><span class="ace-stat__label"><?php esc_html_e( 'Space used', 'ace-revisions' ); ?></span><span class="ace-stat__value"><?php echo esc_html( size_format( $bytes, 1 ) ); ?></span></div>
             <div class="ace-stat"><span class="ace-stat__label"><?php esc_html_e( 'Content types', 'ace-revisions' ); ?></span><span class="ace-stat__value"><?php echo esc_html( number_format_i18n( count( $stats ) ) ); ?></span></div>
+            <?php /* translators: %d: number of months. */ ?>
             <div class="ace-stat"><span class="ace-stat__label"><?php echo esc_html( sprintf( __( 'Untouched for %d months', 'ace-revisions' ), $months ) ); ?></span><span class="ace-stat__value"><?php echo esc_html( number_format_i18n( $stale ) ); ?></span></div>
         </div>
 
@@ -235,9 +236,11 @@ final class Ace_Revisions_Dashboard {
             <?php endif; ?>
             <?php foreach ( $stats as $row ) :
                 if ( $row['is_terms'] ) {
+                    /* translators: %d: revisions kept per term. */
                     $keeping = sprintf( __( '%d per term (Storage tab)', 'ace-revisions' ), (int) Ace_Revisions_Settings::get( 'cap_per_object', 5 ) );
                 } else {
                     $eff     = Ace_Revisions_Native::effective( $row['type'] );
+                    /* translators: %d: number of revisions kept. */
                     $keeping = ( -1 === $eff['keep'] ? __( 'unlimited', 'ace-revisions' ) : ( 0 === $eff['keep'] ? __( 'none', 'ace-revisions' ) : sprintf( __( '%d per post', 'ace-revisions' ), $eff['keep'] ) ) ) . ' <small>(' . esc_html( $eff['source'] ) . ')</small>';
                 }
                 ?>
@@ -263,6 +266,7 @@ final class Ace_Revisions_Dashboard {
                 $eff = Ace_Revisions_Native::effective( $name ); ?>
                 <tr>
                     <th><?php echo esc_html( $label ); ?> <code><?php echo esc_html( $name ); ?></code></th>
+                    <?php /* translators: %d: number of revisions kept. */ ?>
                     <td><?php echo esc_html( Ace_Revisions_Native::enabled( $name ) ? ( -1 === $eff['keep'] ? __( 'revisions on, unlimited', 'ace-revisions' ) : sprintf( __( 'revisions on, keep %d', 'ace-revisions' ), $eff['keep'] ) ) : __( 'revisions off', 'ace-revisions' ) ); ?> <small>(<?php echo esc_html( $eff['source'] ); ?>)</small></td>
                 </tr>
             <?php endforeach; ?>
@@ -272,13 +276,16 @@ final class Ace_Revisions_Dashboard {
 
         <h3><?php esc_html_e( 'Clean up old revisions', 'ace-revisions' ); ?></h3>
         <?php if ( is_array( $last ) ) : ?>
+            <?php /* translators: 1: date of the last run, 2: revisions removed, 3: number of months, 4: revisions still matching. */ ?>
             <p class="description"><?php echo esc_html( sprintf( __( 'Nightly clean-up last ran %1$s and removed %2$s revisions (content untouched for %3$d months); %4$s still match.', 'ace-revisions' ), date_i18n( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $last['time'] ), number_format_i18n( (int) $last['deleted'] ), (int) $last['months'], number_format_i18n( (int) $last['remaining'] ) ) ); ?></p>
         <?php elseif ( Ace_Revisions_Settings::get( 'cleanup_enabled', 0 ) ) : ?>
             <p class="description"><?php esc_html_e( 'Nightly clean-up is switched on and has not run yet.', 'ace-revisions' ); ?></p>
         <?php else : ?>
+            <?php /* translators: %s: link to the Storage tab. */ ?>
             <p class="description"><?php echo wp_kses_post( sprintf( __( 'Nightly clean-up is off. Switch it on under <a href="%s">Storage</a>.', 'ace-revisions' ), esc_url( Ace_Revisions_Admin::url( 'storage', 'storage-cleanup' ) ) ) ); ?></p>
         <?php endif; ?>
         <?php if ( null !== $done ) : ?>
+            <?php /* translators: %d: number of revisions. */ ?>
             <div class="notice notice-success inline"><p><?php echo esc_html( sprintf( _n( 'Deleted %d revision.', 'Deleted %d revisions.', $done, 'ace-revisions' ), $done ) ); ?><?php echo $stale ? ' ' . esc_html( sprintf( __( '%d more match; run it again.', 'ace-revisions' ), $stale ) ) : ''; ?></p></div>
         <?php endif; ?>
         <p class="description"><?php esc_html_e( 'Deletes revisions belonging to content that nobody has modified for the chosen period. The content itself, its current version and term snapshots are left alone unless you pick them explicitly. Runs in batches of 500.', 'ace-revisions' ); ?></p>
@@ -295,6 +302,7 @@ final class Ace_Revisions_Dashboard {
                 </select>
             </label>
             <button class="button" name="mode" value="count"><?php esc_html_e( 'Count', 'ace-revisions' ); ?></button>
+            <?php /* translators: %s: post type name. */ ?>
             <button class="button button-primary" name="mode" value="delete" <?php disabled( 0 === $stale ); ?>><?php echo esc_html( sprintf( __( 'Delete %s', 'ace-revisions' ), number_format_i18n( min( $stale, self::BATCH ) ) ) ); ?></button>
         </form>
         <?php

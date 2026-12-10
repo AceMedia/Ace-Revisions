@@ -111,6 +111,7 @@ final class Ace_Revisions_Settings {
                 'tab'     => 'limits',
                 'section' => 'limits-types',
                 'type'    => 'checkbox',
+                /* translators: %s: post type name. */
                 'label'   => sprintf( __( '%s: switch revisions off', 'ace-revisions' ), $label ),
                 'help'    => __( 'Also hides the Revisions panel for this type.', 'ace-revisions' ),
                 'default' => 0,
@@ -119,6 +120,7 @@ final class Ace_Revisions_Settings {
                 'tab'     => 'limits',
                 'section' => 'limits-types',
                 'type'    => 'number',
+                /* translators: %s: post type name. */
                 'label'   => sprintf( __( '%s: revisions to keep', 'ace-revisions' ), $label ),
                 'help'    => __( '-1 keeps every revision (the WordPress default); 0 keeps none.', 'ace-revisions' ),
                 'default' => -1,

@@ -146,9 +146,9 @@ final class Ace_Revisions_Admin {
      * Render one setting row (label + field + description) from the schema. Escaping happens here, late.
      */
     public function render_row( string $key, array $field, $value ): void {
-        $id = esc_attr( self::PAGE . '-' . $key );
+        $id = self::PAGE . '-' . $key;
         echo '<div class="setting-row">';
-        echo '<div class="setting-label"><label for="' . $id . '">' . esc_html( $field['label'] ) . '</label></div>';
+        echo '<div class="setting-label"><label for="' . esc_attr( $id ) . '">' . esc_html( $field['label'] ) . '</label></div>';
         echo '<div class="setting-field">';
         $this->render_field( $key, $field, $value );
         if ( ! empty( $field['help'] ) ) {
@@ -158,12 +158,12 @@ final class Ace_Revisions_Admin {
     }
 
     public function render_field( string $key, array $field, $value ): void {
-        $id = esc_attr( self::PAGE . '-' . $key );
+        $id = self::PAGE . '-' . $key;
         switch ( $field['type'] ) {
             case 'checkbox':
                 printf(
                     '<label class="ace-switch" for="%1$s"><input type="checkbox" id="%1$s" name="%2$s" value="1" %3$s><span class="ace-slider"></span></label>',
-                    $id,
+                    esc_attr( $id ),
                     esc_attr( $key ),
                     checked( ! empty( $value ), true, false )
                 );
@@ -171,7 +171,7 @@ final class Ace_Revisions_Admin {
             case 'number':
                 printf(
                     '<input type="number" id="%1$s" name="%2$s" value="%3$s" class="small-text" min="%4$s" max="%5$s">',
-                    $id,
+                    esc_attr( $id ),
                     esc_attr( $key ),
                     esc_attr( (string) $value ),
                     esc_attr( (string) ( $field['min'] ?? 0 ) ),
@@ -181,14 +181,14 @@ final class Ace_Revisions_Admin {
             case 'textarea':
                 printf(
                     '<textarea id="%1$s" name="%2$s" rows="%4$d" class="large-text code">%3$s</textarea>',
-                    $id,
+                    esc_attr( $id ),
                     esc_attr( $key ),
                     esc_textarea( (string) $value ),
                     (int) ( $field['rows'] ?? 5 )
                 );
                 break;
             case 'select':
-                printf( '<select id="%1$s" name="%2$s">', $id, esc_attr( $key ) );
+                printf( '<select id="%1$s" name="%2$s">', esc_attr( $id ), esc_attr( $key ) );
                 foreach ( (array) ( $field['options'] ?? [] ) as $opt_value => $opt_label ) {
                     printf( '<option value="%1$s" %3$s>%2$s</option>', esc_attr( $opt_value ), esc_html( $opt_label ), selected( $value, $opt_value, false ) );
                 }
@@ -218,7 +218,7 @@ final class Ace_Revisions_Admin {
             default:
                 printf(
                     '<input type="text" id="%1$s" name="%2$s" value="%3$s" class="regular-text">',
-                    $id,
+                    esc_attr( $id ),
                     esc_attr( $key ),
                     esc_attr( (string) $value )
                 );
