@@ -1,0 +1,13 @@
+{
+  "$comment": "Read by ace-plugin-test (https://github.com/AceMedia/Ace-Plugin-QA). See its docs/CONFIG.md.",
+  "build": "npm install --no-audit --no-fund && npm run build && npm run plugin-zip",
+  "zip": "ace-revisions.zip",
+  "a11y": [
+    "/"
+  ],
+  "upgrade_from": [
+    {
+      "github_release": "AceMedia/Ace-Revisions"
+    }
+  ]
+}
