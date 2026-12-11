@@ -11,7 +11,7 @@
     "watch:css": "sass styles/scss/admin.scss assets/css/admin.css --style=expanded --watch",
     "lint:js": "wp-scripts lint-js src",
     "lint:php": "find . -path ./node_modules -prune -o -name '*.php' -print0 | xargs -0 -n1 php8.4 -l",
-    "plugin-zip": "wp-scripts plugin-zip"
+    "plugin-zip": "wp-scripts plugin-zip && rm -rf .zip-stage && mkdir -p .zip-stage/unpacked && unzip -q ace-revisions.zip -d .zip-stage/unpacked && rm ace-revisions.zip && if [ \"$(ls -A .zip-stage/unpacked | wc -l)\" = 1 ] && [ -d .zip-stage/unpacked/ace-revisions ]; then mv .zip-stage/unpacked/ace-revisions .zip-stage/ace-revisions; else mv .zip-stage/unpacked .zip-stage/ace-revisions; fi && (cd .zip-stage && zip -qrX ../ace-revisions.zip ace-revisions) && rm -rf .zip-stage"
   },
   "devDependencies": {
     "@wordpress/scripts": "^27.9.0",
